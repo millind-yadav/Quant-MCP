@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  server:
+    build:
+      context: .
+      target: development
+    ports:
+      - "8000:8000"
+    environment:
+      - QUANT_MCP_API_KEY=dev_api_key
+      - DATABASE_URL=sqlite+aiosqlite:///data/dev.db
+      - OTEL_SERVICE_NAME=quant-mcp-dev
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+    depends_on:
+      - prometheus
+      - jaeger
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - prometheus_data:/prometheus
+
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    ports:
+      - "16686:16686"
+      - "4317:4317"
+      - "4318:4318"
+
+volumes:
+  prometheus_data:

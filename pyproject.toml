@@ -1,0 +1,63 @@
+[project]
+name = "quant-mcp"
+version = "0.1.0"
+description = "MCP server exposing a financial time-series feature store to LLM agents"
+authors = [{name = "Quant-MCP Contributors"}]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.100.0",
+    "pydantic>=2.4.0",
+    "pydantic-settings>=2.0.0",
+    "mcp>=0.1.0",
+    "langgraph>=0.0.26",
+    "langchain>=0.1.0",
+    "yfinance>=0.2.36",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "sqlalchemy>=2.0.0",
+    "aiosqlite>=0.19.0",
+    "opentelemetry-api>=1.20.0",
+    "opentelemetry-sdk>=1.20.0",
+    "opentelemetry-instrumentation-fastapi>=0.41b0",
+    "prometheus-client>=0.19.0",
+    "slowapi>=0.1.8",
+    "click>=8.1.0",
+    "httpx>=0.25.0",
+    "uvicorn>=0.23.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "hypothesis>=6.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+    "locust>=2.15.0"
+]
+
+[project.scripts]
+quant-mcp = "quant_mcp.cli:cli"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quant_mcp"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["yfinance.*", "prometheus_client.*", "langgraph.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88

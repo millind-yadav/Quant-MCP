@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="QuantMcp.Client/QuantMcp.Client.csproj" />
+  <Project Path="QuantMcp.Demo/QuantMcp.Demo.csproj" />
+</Solution>
